@@ -870,3 +870,7 @@
 ## 2026/11/12
 
 - Remove PostgreSQL and Redis host port mappings from development and test Compose, connect test services over the Compose network, and document host administration with Docker Compose exec.
+
+## 2026/11/15
+
+- Redesign the daily intro with a 3D meteor descent into Fu Jen Catholic University, nested mathematics sets, and overlapping closed balls that form EDEN, and configure production Compose for HTTPS on port 443 with Nginx TLS and mounted certificates.

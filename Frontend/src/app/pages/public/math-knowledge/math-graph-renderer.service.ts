@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import cytoscape, { Core, ElementDefinition, Position } from 'cytoscape';
+import cytoscape, { Core, ElementDefinition } from 'cytoscape';
 
-import { LocalMathGraph, LocalMathNode } from './math-knowledge.models';
+import { layoutMathGraph } from './math-graph-layout';
+import { LocalMathGraph } from './math-knowledge.models';
 
 @Injectable()
 export class MathGraphRendererService {
@@ -13,6 +14,7 @@ export class MathGraphRendererService {
     onNodeSelected: (nodeId: string) => void,
   ): void {
     this.destroy();
+    const positions = layoutMathGraph(localGraph);
     const elements: ElementDefinition[] = [
       ...localGraph.nodes.map(node => ({
         data: {
@@ -22,7 +24,7 @@ export class MathGraphRendererService {
           depth: node.graphDepth,
         },
         classes: `${node.graphDirection} category-${node.category}`,
-        position: this.positionNode(node, localGraph.nodes),
+        position: positions.get(node.id),
       })),
       ...localGraph.edges.map(edge => ({
         data: {
@@ -103,7 +105,10 @@ export class MathGraphRendererService {
           'line-color': border,
           'target-arrow-color': border,
           'target-arrow-shape': 'triangle',
-          'curve-style': 'bezier',
+          'curve-style': 'taxi',
+          'taxi-direction': 'upward',
+          'taxi-turn': '50%',
+          'taxi-turn-min-distance': 24,
           'arrow-scale': 0.9,
           'opacity': 0.86,
         },
@@ -123,7 +128,7 @@ export class MathGraphRendererService {
       elements,
       style: stylesheet,
       layout: { name: 'preset', fit: true, padding: 72 },
-      minZoom: 0.28,
+      minZoom: 0.05,
       maxZoom: 2.4,
       boxSelectionEnabled: false,
       autoungrabify: true,
@@ -142,28 +147,5 @@ export class MathGraphRendererService {
   destroy(): void {
     this.graph?.destroy();
     this.graph = undefined;
-  }
-
-  private positionNode(node: LocalMathNode, allNodes: LocalMathNode[]): Position {
-    if (node.graphDirection === 'center') {
-      return { x: 0, y: 0 };
-    }
-
-    const peers = allNodes.filter(candidate =>
-      candidate.graphDirection === node.graphDirection && candidate.graphDepth === node.graphDepth
-    );
-    const peerIndex = peers.findIndex(candidate => candidate.id === node.id);
-    const radius = 170 + (node.graphDepth - 1) * 145;
-    const halfArc = Math.min(Math.PI * 0.36, Math.max(Math.PI * 0.12, peers.length * 0.15));
-    const offset = peers.length === 1
-      ? 0
-      : -halfArc + (peerIndex / (peers.length - 1)) * halfArc * 2;
-    const baseAngle = node.graphDirection === 'dependency' ? Math.PI : 0;
-    const angle = baseAngle + offset;
-
-    return {
-      x: Math.cos(angle) * radius,
-      y: Math.sin(angle) * radius,
-    };
   }
 }
