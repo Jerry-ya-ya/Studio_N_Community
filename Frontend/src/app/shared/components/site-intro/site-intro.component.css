@@ -40,6 +40,7 @@
 .intro-title {
   display: grid;
   gap: 6px;
+  min-block-size: 5.5rem;
 }
 
 .intro-title p {
@@ -86,7 +87,7 @@
   overflow: hidden;
   border: 1px solid #2d4f41;
   border-radius: 14px;
-  background: radial-gradient(ellipse at center, #10251d, #080f0e 80%);
+  background: radial-gradient(ellipse at 50% 42%, #10252a, #050b13 80%);
 }
 
 .intro-chart canvas {
@@ -97,7 +98,7 @@
 
 .intro-stages {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin: 0;
   padding: 0;

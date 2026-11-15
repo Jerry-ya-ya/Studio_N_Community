@@ -4,7 +4,26 @@ services:
     image: jerryzheng0907/angular-frontend:latest
     build: ./Frontend
     ports:
-      - "4200:80"
+      - "443:443"
+    volumes:
+      - type: bind
+        source: ./Frontend/nginx/listen-tls.conf
+        target: /etc/nginx/site-listen.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PROD_TLS_CERT_FILE:?Set PROD_TLS_CERT_FILE to the certificate full chain}
+        target: /etc/nginx/tls/fullchain.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PROD_TLS_KEY_FILE:?Set PROD_TLS_KEY_FILE to the certificate private key}
+        target: /etc/nginx/tls/privkey.pem
+        read_only: true
+        bind:
+          create_host_path: false
     container_name: angular-frontend
     depends_on:
       - backend
@@ -20,7 +39,8 @@ services:
       - .env
     environment:
       FLASK_ENV: production
-      API_URL: ${FRONTEND_URL:-http://localhost:4200}
+      FRONTEND_URL: https://${PROD_HOSTNAME:?Set PROD_HOSTNAME to the public hostname}
+      API_URL: https://${PROD_HOSTNAME:?Set PROD_HOSTNAME to the public hostname}
     depends_on:
       - redis
 

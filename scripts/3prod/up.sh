@@ -10,17 +10,10 @@ then
     exit 1
 fi
 
-# 載入環境變數
-if [ -f .env.prod ]; then
-    echo "📦 Loading production environment variables..."
-    export $(grep -v '^#' .env | xargs)
-fi
-
 # 啟動 docker compose
 echo "🐳 Starting containers..."
 docker compose -f docker-compose.3prod.yml up --build -d
 
 echo ""
 echo "✅ Production environment started!"
-echo "Frontend: http://localhost:4200"
-echo "Backend:  http://localhost:5000"
+echo "Frontend: https://<PROD_HOSTNAME> (port 443)"

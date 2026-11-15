@@ -147,6 +147,13 @@ docker compose -f docker-compose.1dev.yml exec redis redis-cli</code></pre>
 <pre><code>node -p "require('node:crypto').randomBytes(32).toString('hex')"</code></pre>
 <p>The test API is disabled without this token. The test Compose backend uses a separate SQLite database by default. If you set <code>TEST_DATABASE_URL</code>, use a disposable test database because Playwright clears its user records during setup.</p>
 
+<h3>Production Compose HTTPS</h3>
+<p>Set these values in the root <code>.env</code> before running <code>./scripts/3prod/up.sh</code>. Use a certificate trusted by your clients and keep the PEM files outside the repository.</p>
+<pre><code>PROD_HOSTNAME=app.example.com
+PROD_TLS_CERT_FILE=/path/to/fullchain.pem
+PROD_TLS_KEY_FILE=/path/to/privkey.pem</code></pre>
+<p>Point the hostname at the Docker host and allow inbound TCP 443. Open <code>https://app.example.com</code>. After renewing the certificate, recreate the frontend container so the bind mounts pick up the new files.</p>
+
 <hr>
 
 <h2>▶️ Angular Kit Update</h2>

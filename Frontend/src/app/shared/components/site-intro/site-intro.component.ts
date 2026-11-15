@@ -43,10 +43,11 @@ export class SiteIntroComponent {
   };
 
   readonly stages = [
-    { name: '學生所在的平面', shortName: '學生', symbol: 'ℝ²', notation: 'X₁, X₂, …, Xₙ ∈ ℝ²' },
-    { name: '數學系', shortName: '數學系', symbol: 'A', notation: 'A ⊂ ℝ² · 閉集合' },
-    { name: '資訊數學組', shortName: '資訊數學組', symbol: 'B', notation: 'B ⊂ A' },
-    { name: '輔仁大學資訊數學', shortName: '輔仁大學', symbol: 'C', notation: 'C ⊂ B · 全台第一資訊數學組' }
+    { name: '繁星殞落', shortName: '星墜', symbol: 'ℝ³', notation: 'Xᵢ(t) = (xᵢ(t), yᵢ, zᵢ(t)) ∈ ℝ³' },
+    { name: '輔仁大學', shortName: '輔仁大學', symbol: 'U', notation: 'z = 0 · Xᵢ ∈ U ∖ A' },
+    { name: '數學系', shortName: '數學系', symbol: 'A', notation: 'A ⊂ U ⊂ ℝ²' },
+    { name: '輔仁大學資訊數學組', shortName: '資訊數學組', symbol: 'B', notation: 'Xᵢ(t) → pᵢ ∈ B ⊂ A' },
+    { name: 'Eden', shortName: 'EDEN', symbol: 'C', notation: 'C = ⋃ᵢ B̄(pᵢ, r) ⊂ B' }
   ];
   readonly stageIndex = signal(0);
 

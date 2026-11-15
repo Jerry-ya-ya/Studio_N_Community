@@ -25,6 +25,7 @@ COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
 
 # 複製 Nginx 配置
 COPY nginx/default.conf /etc/nginx/templates/default.conf.template
+COPY nginx/listen.conf /etc/nginx/site-listen.conf
 COPY nginx/error.conf /etc/nginx/conf.d/error.conf
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 

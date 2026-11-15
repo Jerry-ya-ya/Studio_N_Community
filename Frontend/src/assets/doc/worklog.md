@@ -866,3 +866,7 @@
 - Play the daily intro on all routes with student points converging from all directions, remove the CMENStudio switch and cycle controls, and hide the EDEN wordmark when the sidebar is collapsed.
 
 - Require a dedicated token for test API mutations, bind test Compose web ports to loopback, and route Playwright through the Compose frontend with an isolated SQLite database by default.
+
+## 2026/11/12
+
+- Remove PostgreSQL and Redis host port mappings from development and test Compose, connect test services over the Compose network, and document host administration with Docker Compose exec.
