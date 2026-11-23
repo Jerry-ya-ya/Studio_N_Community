@@ -874,3 +874,5 @@
 ## 2026/11/15
 
 - Redesign the daily intro with a 3D meteor descent into Fu Jen Catholic University, nested mathematics sets, and overlapping closed balls that form EDEN, and configure production Compose for HTTPS on port 443 with Nginx TLS and mounted certificates.
+
+- Format the mathematical knowledge graph as a bottom-up hierarchy rooted in field and order axioms, with orthogonal connectors, viewport fitting, and layout regression coverage.

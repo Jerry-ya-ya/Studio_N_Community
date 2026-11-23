@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpBackend } from '@angular/common/http';
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
@@ -24,7 +25,11 @@ export class AboutwebsiteComponent {
   }
 
   ngOnInit(): void {
-    this.loadRepoData();
+    if (environment.staticShowcase) {
+      this.loading = false;
+    } else {
+      this.loadRepoData();
+    }
     this.http.get('assets/doc/worklog.md', { responseType: 'text' })
       .subscribe(md => {
         this.markdownText = md;

@@ -83,6 +83,29 @@
                 "zone.js",
                 "zone.js/testing"
               ]
+            },
+            "pages": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.pages.ts"
+                },
+                {
+                  "replace": "src/app/path/app-routing.module.ts",
+                  "with": "src/app/path/app-routing.pages.module.ts"
+                }
+              ],
+              "optimization": {
+                "scripts": true,
+                "styles": true,
+                "fonts": false
+              },
+              "outputHashing": "all",
+              "serviceWorker": false,
+              "index": {
+                "input": "src/index.pages.html",
+                "output": "index.html"
+              }
             }
           },
           "defaultConfiguration": "production"

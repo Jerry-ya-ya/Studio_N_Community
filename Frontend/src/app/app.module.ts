@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { SiteIntroComponent } from './shared/components/site-intro/site-intro.component';
+import { environment } from '../environments/environment';
 import { ThemeService } from './core/services/theme.service';
 
 @NgModule({
@@ -28,7 +29,7 @@ import { ThemeService } from './core/services/theme.service';
     SiteIntroComponent,
     AppRoutingModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
-      enabled: !isDevMode(), // 只在生產模式下啟用 Service Worker
+      enabled: !isDevMode() && !environment.staticShowcase, // 只在生產模式下啟用 Service Worker
       // Register the ServiceWorker as soon as the application is stable
       // or after 30 seconds (whichever comes first).
       // npx http-server dist/frontend/browser -p 8080 -c-1
@@ -48,7 +49,7 @@ import { ThemeService } from './core/services/theme.service';
       fallbackLang: 'zh-TW',
       lang: localStorage.getItem('language') || 'zh-TW',
       loader: provideTranslateHttpLoader({
-        prefix: '/assets/i18n/',
+        prefix: 'assets/i18n/',
         suffix: '.json',
         useHttpBackend: true
       })

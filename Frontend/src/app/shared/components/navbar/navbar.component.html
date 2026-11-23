@@ -23,7 +23,7 @@
     @for (section of sections; track section.key) {
       @if (isSectionVisible(section)) {
         <section class="nav-section" [class]="'nav-section nav-section--' + section.key">
-          @for (item of section.items; track item.labelKey) {
+          @for (item of visibleItems(section); track item.labelKey) {
             @if (item.action === 'logout') {
               <button
                 class="nav-item nav-item--action logout"

@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { environment } from '../environments/environment';
 import { appPath } from './path/app-path-const';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthSessionService } from './core/services/auth-session.service';
@@ -11,6 +12,7 @@ import { AuthSessionService } from './core/services/auth-session.service';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+  readonly staticShowcase = environment.staticShowcase;
   title = 'jackandbeanstalks';
   path = appPath;
   readonly languages = [

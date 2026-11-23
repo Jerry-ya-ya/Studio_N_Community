@@ -23,7 +23,7 @@ export class UpdateComponent implements OnInit {
   loading = true;
   error = '';
 
-  private readonly worklogUrl = '/assets/doc/worklog.md';
+  private readonly worklogUrl = 'assets/doc/worklog.md';
 
   constructor(private cdr: ChangeDetectorRef) {}
 

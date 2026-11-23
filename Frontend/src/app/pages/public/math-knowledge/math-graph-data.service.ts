@@ -10,7 +10,7 @@ export class MathGraphDataService {
 
   constructor(http: HttpClient) {
     this.dataset$ = http
-      .get<MathKnowledgeDataset>('/assets/data/math-knowledge.json')
+      .get<MathKnowledgeDataset>('assets/data/math-knowledge.json')
       .pipe(shareReplay({ bufferSize: 1, refCount: false }));
   }
 

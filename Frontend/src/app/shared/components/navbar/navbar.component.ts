@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy, Injector } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { appPath } from '../../../path/app-path-const';
@@ -96,6 +97,12 @@ export class NavbarComponent {
     }
   ];
 
+  visibleItems(section: NavSection): NavItem[] {
+    return environment.staticShowcase
+      ? section.items.filter(item => [appPath.home, appPath.aboutwebsite, appPath.tutorial, appPath.update, appPath.mathKnowledge].includes(item.route || ''))
+      : section.items;
+  }
+
   constructor(
     private router: Router,
     private injector: Injector,
@@ -110,6 +117,7 @@ export class NavbarComponent {
   }
 
   isSectionVisible(section: NavSection) {
+    if (environment.staticShowcase) return section.key === 'public';
     if (section.requires === 'loggedIn') {
       return this.isLoggedIn();
     }
@@ -124,7 +132,7 @@ export class NavbarComponent {
   }
 
   get homeEntryPath() {
-    return this.isLoggedIn() ? appPath.userhome : appPath.home;
+    return !environment.staticShowcase && this.isLoggedIn() ? appPath.userhome : appPath.home;
   }
 
   logout() {

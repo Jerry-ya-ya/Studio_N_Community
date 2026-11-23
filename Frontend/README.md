@@ -36,6 +36,37 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## GitHub Pages showcase
+
+The Pages build displays the home page, website introduction, tutorial, worklog,
+and mathematical knowledge graph. The opening animation and language selector
+are included. Home cards load from
+`src/assets/data/showcase-home-news.json`. Edit that file to publish static content.
+The worklog and graph use the existing files in `src/assets/doc` and
+`src/assets/data`.
+
+Build from this directory with the repository subpath.
+
+```powershell
+npm ci
+npm run build:pages -- --base-href /Studio_N_Community/
+```
+
+Publish `dist/frontend/browser`. Pages uses hash URLs such as
+`/Studio_N_Community/#/math-knowledge`, which support direct links and refreshes.
+For a user site or custom domain served at the root, use `--base-href /`.
+
+To publish after committing these changes, open the repository's Settings →
+Pages and select **GitHub Actions** as the source. In Actions, run
+**Publish static showcase** manually on `main`. The workflow builds the artifact
+and deploys it to the `github-pages` environment using the base path supplied
+by GitHub. Run it again after updating static data.
+
+The Pages navigation exposes the five showcase pages. Account, administration,
+and database-backed routes redirect to the home page. The Pages build loads
+home cards locally and omits live repository statistics and service-worker
+registration.
+
 ## Running unit tests
 
 To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:

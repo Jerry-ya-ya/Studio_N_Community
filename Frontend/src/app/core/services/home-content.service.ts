@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import { ApiService } from './api.service';
 
 export interface CommunityNewsItem {
@@ -62,7 +64,7 @@ export const defaultHomeNewsContent: HomeNewsContent = {
 export class HomeContentService {
   private content = this.clone(defaultHomeNewsContent);
 
-  constructor(private apiService: ApiService) {}
+  constructor(private apiService: ApiService, private http: HttpClient) {}
 
   getContentSnapshot(): HomeNewsContent {
     return this.clone(this.content);
@@ -73,7 +75,10 @@ export class HomeContentService {
   }
 
   loadPublicContent(): Observable<HomeNewsContent> {
-    return this.apiService.get<HomeNewsContent>('/content/home-news').pipe(
+    const source = environment.staticShowcase
+      ? this.http.get<HomeNewsContent>('assets/data/showcase-home-news.json')
+      : this.apiService.get<HomeNewsContent>('/content/home-news');
+    return source.pipe(
       tap(content => this.content = this.normalizeContent(content))
     );
   }

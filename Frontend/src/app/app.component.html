@@ -39,7 +39,9 @@
         }
       </div>
 
-      <a class="login-link" [routerLink]="['/' + topActionPath]">{{ topActionLabelKey | translate }}</a>
+      @if (!staticShowcase) {
+        <a class="login-link" [routerLink]="['/' + topActionPath]">{{ topActionLabelKey | translate }}</a>
+      }
     </div>
 
     <div class="spa">
