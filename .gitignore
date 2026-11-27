@@ -98,3 +98,8 @@ node_modules/
 *.bak
 .env
 !env.example
+
+/calculus-toolbox/dist/
+/calculus-toolbox/.angular/
+/calculus-toolbox/coverage/
+/Frontend/public/subjects/

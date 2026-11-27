@@ -25,6 +25,13 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
         working-directory: Frontend
+      - name: Install the local subject toolbox if bundled
+        shell: bash
+        run: |
+          if [ -f calculus-toolbox/package-lock.json ]; then
+            cd calculus-toolbox
+            npm ci
+          fi
       - name: Build static showcase
         working-directory: Frontend
         env:

@@ -42,13 +42,14 @@ The Pages build displays the home page, website introduction, tutorial, worklog,
 and mathematical knowledge graph. The opening animation and language selector
 are included. Home cards load from
 `src/assets/data/showcase-home-news.json`. Edit that file to publish static content.
-The worklog and graph use the existing files in `src/assets/doc` and
-`src/assets/data`.
+The worklog uses `src/assets/doc`. The knowledge graph is an independently
+built subject card, configured in `src/assets/data/subject-toolbox.json`.
 
 Build from this directory with the repository subpath.
 
 ```powershell
 npm ci
+# While the local subject source is bundled, also run npm ci in ../calculus-toolbox.
 npm run build:pages -- --base-href /Studio_N_Community/
 ```
 
@@ -66,6 +67,25 @@ The Pages navigation exposes the five showcase pages. Account, administration,
 and database-backed routes redirect to the home page. The Pages build loads
 home cards locally and omits live repository statistics and service-worker
 registration.
+
+## Independent subject toolbox
+
+The root `calculus-toolbox/` folder is a portable subject repository with its own
+README, npm lockfile, data, translations, tests, and Pages workflow. Its README
+defines the subject structure and iframe protocol for future subject owners.
+Eden embeds the graph and explanation card together, with an independent-open link.
+
+While `subject-toolbox.json` contains `"url": "subjects/calculus/"`, run
+`npm ci` in `../calculus-toolbox` once. `npm start` and `npm run build:pages`
+prepare its local bundle automatically. For a regular frontend build or Docker
+build, run `npm run prepare:subject` first so `public/subjects/calculus/` is included.
+The generated bundle is ignored by Git.
+
+After moving the toolbox to its own repository and publishing it, replace the
+URL with the HTTPS Pages URL ending in `/`. Eden then embeds that deployment
+directly. If Nginx serves Eden, add the actual subject origin to the existing
+Content-Security-Policy `frame-src` directive. Keep the subject's scripts, styles,
+and data on that subject site. The local toolbox build is skipped for hosted URLs.
 
 ## Running unit tests
 
